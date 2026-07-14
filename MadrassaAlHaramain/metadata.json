@@ -1,0 +1,6 @@
+{
+  "name": "Madrasa Al-Haramain Al-Arabia",
+  "description": "Cloud Based Madrasa Management ERP System with Google Sheets database integration, real-time tracking, student/teacher profiles, fee management, examinations, and PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

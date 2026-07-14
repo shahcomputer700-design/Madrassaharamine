@@ -1,0 +1,15 @@
+# Netlify Configuration File for Al-Haramain Madrasa ERP Website
+
+[build]
+  # The directory where build artifacts are stored after running the build command
+  publish = "dist"
+
+  # The build command to compile the Vite React application
+  command = "npm run build"
+
+# Handle SPA (Single Page Application) routing redirects.
+# This prevents 404 errors when a user refreshes pages or direct-links to routes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
