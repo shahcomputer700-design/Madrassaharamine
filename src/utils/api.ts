@@ -44,7 +44,7 @@ export class ERPApiService {
         method: 'POST',
         mode: 'cors',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'text/plain',
         },
         body: JSON.stringify({
           action,
@@ -164,8 +164,22 @@ export class ERPApiService {
     const localData = getLocal<Teacher[]>(KEYS.TEACHERS, INITIAL_TEACHERS);
     const remoteData = await this.callAppsScript<Teacher[]>('getTeachers');
     if (remoteData) {
-      setLocal(KEYS.TEACHERS, remoteData);
-      return remoteData;
+      // Merge properties like signature, photoUrl, fatherNameEnglish, fatherNameUrdu if missing/empty in remote
+      const merged = remoteData.map(remoteTeacher => {
+        const localTeacher = localData.find(t => t.id === remoteTeacher.id);
+        if (localTeacher) {
+          return {
+            ...remoteTeacher,
+            photoUrl: remoteTeacher.photoUrl || localTeacher.photoUrl || '',
+            signature: remoteTeacher.signature || localTeacher.signature || '',
+            fatherNameEnglish: remoteTeacher.fatherNameEnglish || localTeacher.fatherNameEnglish || '',
+            fatherNameUrdu: remoteTeacher.fatherNameUrdu || localTeacher.fatherNameUrdu || '',
+          };
+        }
+        return remoteTeacher;
+      });
+      setLocal(KEYS.TEACHERS, merged);
+      return merged;
     }
     return localData;
   }

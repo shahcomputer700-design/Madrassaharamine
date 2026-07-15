@@ -59,7 +59,7 @@ export default function Sidebar({
     ]),
   ];
 
-  const logoUrl = 'https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H';
+  const logoUrl = 'https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500';
 
   return (
     <aside className={`fixed inset-y-0 z-40 md:relative md:z-10 flex flex-col w-64 bg-primary text-white transition-all duration-300 shadow-2xl ${isRtl ? 'border-l border-gold/20' : 'border-r border-gold/20'} ${isRtl ? (isOpen ? 'right-0 translate-x-0' : 'right-0 translate-x-full md:translate-x-0') : (isOpen ? 'left-0 translate-x-0' : 'left-0 -translate-x-full md:translate-x-0')} ${isOpen ? 'flex' : 'hidden md:flex'}`}>

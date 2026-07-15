@@ -21,7 +21,7 @@ export default function WelcomeScreen({ onUnlock, lang }: WelcomeScreenProps) {
   const [stars, setStars] = useState<StarParticle[]>([]);
   const [isLockedHovered, setIsLockedHovered] = useState(false);
   
-  const logoUrl = 'https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H';
+  const logoUrl = 'https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500';
   const studentsGroupUrl = 'https://drive.google.com/uc?export=view&id=1zTX11cGvsntLBNVYWdtZlpyhuKU5DRuV';
 
   // Generate random starry sky
@@ -199,101 +199,67 @@ export default function WelcomeScreen({ onUnlock, lang }: WelcomeScreenProps) {
         </div>
       </div>
 
-      {/* 3. VISUALLY STUNNING GALLERY SHOWCASE */}
-      <div className="relative z-10 max-w-5xl w-full mt-10 space-y-6">
-        <div className="text-center">
-          <h3 className="text-sm sm:text-lg font-bold text-gold font-urdu tracking-wider flex items-center justify-center gap-2">
-            <Sparkles className="w-4 h-4 text-gold animate-spin-slow" />
-            <span>تصویری جھلکیاں - مدرسہ الحرمین العربیہ</span>
-            <Sparkles className="w-4 h-4 text-gold animate-spin-slow" />
-          </h3>
-          <p className="text-[10px] sm:text-xs text-slate-400 font-urdu mt-1">
-            مدرسے کے تعلیمی ماحول، دینی نشوونما اور طلباء کی سرگرمیوں کا ایک خوبصورت نظارہ
-          </p>
-        </div>
-
-        {/* 3-Card Beautiful Grid Layout with the Real Pictures */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-2">
+      {/* 3. INTRODUCTORY & MISSION SECTIONS (URDU DESCRIPTION) */}
+      <div className="relative z-10 max-w-4xl w-full mt-10 px-4 space-y-6">
+        
+        {/* Intro & Mission Box */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
-          {/* Card 1: Students Welcome Group (REAL PHOTO) */}
-          <motion.div
-            className="group relative rounded-2xl overflow-hidden border border-gold/30 hover:border-gold bg-slate-900/80 p-2 shadow-xl transition-all duration-500"
-            whileHover={{ y: -8, scale: 1.02, boxShadow: '0 15px 30px rgba(209,161,83,0.15)' }}
+          {/* Card 1: Introduction */}
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="rounded-2xl border border-gold/20 bg-emerald-950/20 backdrop-blur-md p-6 shadow-xl text-right flex flex-col justify-between"
           >
-            <div className="relative h-48 sm:h-52 w-full rounded-xl overflow-hidden bg-slate-950">
-              <img 
-                src={studentsGroupUrl} 
-                alt="Madrasa Students Group" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-              <span className="absolute bottom-3 right-3 px-2 py-1 bg-emerald-950/80 text-gold text-[9px] font-bold rounded border border-gold/30 flex items-center gap-1 font-urdu">
-                <Camera className="w-3 h-3 text-gold" />
-                <span>تقریبِ خوش آمدید</span>
-              </span>
-            </div>
-            <div className="p-3 text-right">
-              <h4 className="text-xs font-bold text-gold font-urdu">طلباء الحرمین گروپ فوٹو</h4>
-              <p className="text-[10px] text-slate-400 font-urdu mt-1 leading-normal">
-                مدرسہ کے باقاعدہ لباس اور سفید عماموں میں ملبوس طلباء کرام کی استقبالیہ تصویر۔
+            <div>
+              <h3 className="text-xl font-bold text-gold font-urdu mb-3 pb-2 border-b border-gold/15 flex items-center justify-end gap-2">
+                <span>تعارف</span>
+                <span className="text-sm">📖</span>
+              </h3>
+              <p className="text-slate-200 font-urdu text-sm leading-relaxed text-justify" style={{ direction: 'rtl' }}>
+                مدرسۃ الحرمین العربیۃ پاکستان ایک ایسا دینی و تربیتی ادارہ ہے جس کا مقصد قرآن و سنت کی تعلیم کو اعلیٰ معیار کے ساتھ عام کرنا اور ایسے باکردار افراد تیار کرنا ہے جو علم، عمل اور اخلاق میں امت کے لیے نمونہ ہوں۔
               </p>
             </div>
           </motion.div>
 
-          {/* Card 2: Prayer & Worship Rows (AUTHENTIC SPIRITUAL SCENE) */}
-          <motion.div
-            className="group relative rounded-2xl overflow-hidden border border-gold/30 hover:border-gold bg-slate-900/80 p-2 shadow-xl transition-all duration-500"
-            whileHover={{ y: -8, scale: 1.02, boxShadow: '0 15px 30px rgba(209,161,83,0.15)' }}
+          {/* Card 2: Mission */}
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="rounded-2xl border border-gold/20 bg-emerald-950/20 backdrop-blur-md p-6 shadow-xl text-right flex flex-col justify-between"
           >
-            <div className="relative h-48 sm:h-52 w-full rounded-xl overflow-hidden bg-slate-950">
-              {/* High quality spiritual study scene representing the row study / prayer image */}
-              <img 
-                src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=600" 
-                alt="Prayer and Study Rows" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-              <span className="absolute bottom-3 right-3 px-2 py-1 bg-emerald-950/80 text-gold text-[9px] font-bold rounded border border-gold/30 flex items-center gap-1 font-urdu">
-                <BookOpen className="w-3 h-3 text-gold" />
-                <span>نماز و حلقہ تعلیم</span>
-              </span>
-            </div>
-            <div className="p-3 text-right">
-              <h4 className="text-xs font-bold text-gold font-urdu">نماز باجماعت اور حلقۂ حفظ</h4>
-              <p className="text-[10px] text-slate-400 font-urdu mt-1 leading-normal">
-                سرخ صفوں پر قطار در قطار بیٹھے سفید ٹوپیوں میں تلاوتِ قرآن و نماز میں مصروف طلباء۔
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Card 3: Community Dastarkhwan (AUTHENTIC EATING/FELLOWSHIP) */}
-          <motion.div
-            className="group relative rounded-2xl overflow-hidden border border-gold/30 hover:border-gold bg-slate-900/80 p-2 shadow-xl transition-all duration-500"
-            whileHover={{ y: -8, scale: 1.02, boxShadow: '0 15px 30px rgba(209,161,83,0.15)' }}
-          >
-            <div className="relative h-48 sm:h-52 w-full rounded-xl overflow-hidden bg-slate-950">
-              {/* High quality representation of sharing food / Dastarkhwan sunnah */}
-              <img 
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600" 
-                alt="Community Dastarkhwan" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-              <span className="absolute bottom-3 right-3 px-2 py-1 bg-emerald-950/80 text-gold text-[9px] font-bold rounded border border-gold/30 flex items-center gap-1 font-urdu">
-                <Heart className="w-3 h-3 text-gold" />
-                <span>سنتِ دسترخوان</span>
-              </span>
-            </div>
-            <div className="p-3 text-right">
-              <h4 className="text-xs font-bold text-gold font-urdu">اجتماعی دسترخوان و آدابِ طعام</h4>
-              <p className="text-[10px] text-slate-400 font-urdu mt-1 leading-normal">
-                طویل سفری دسترخوان پر باہم الفت و محبت کے ساتھ سنتِ نبوی کے مطابق اجتماعی طعام۔
+            <div>
+              <h3 className="text-xl font-bold text-gold font-urdu mb-3 pb-2 border-b border-gold/15 flex items-center justify-end gap-2">
+                <span>ہمارا نصب العین</span>
+                <span className="text-sm">🎯</span>
+              </h3>
+              <p className="text-slate-200 font-urdu text-sm leading-relaxed text-justify" style={{ direction: 'rtl' }}>
+                علم نافع، عملِ صالح اور اخلاقِ حسنہ کے ذریعے ایک صالح، باکردار اور باوقار نسل کی تعمیر۔
               </p>
             </div>
           </motion.div>
 
         </div>
+
+        {/* Address Row */}
+        <motion.div 
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="rounded-2xl border border-gold/20 bg-emerald-950/20 backdrop-blur-md p-6 shadow-xl text-right"
+        >
+          <h3 className="text-xl font-bold text-gold font-urdu mb-3 pb-2 border-b border-gold/15 flex items-center justify-end gap-2">
+            <span>ایڈریس</span>
+            <span className="text-sm">📍</span>
+          </h3>
+          <div className="text-slate-200 font-urdu text-sm space-y-1.5" style={{ direction: 'rtl' }}>
+            <p className="font-bold text-white">مدرسۃ الحرمین العربیۃ پاکستان</p>
+            <p className="text-slate-300">ککی روڈ ڈھیری قبرستان، سرائے نورنگ، ضلع لکی مروت، خیبر پختونخواہ، پاکستان</p>
+          </div>
+        </motion.div>
+
       </div>
 
 

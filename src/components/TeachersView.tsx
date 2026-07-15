@@ -135,9 +135,17 @@ export default function TeachersView({
               {/* Profile Head */}
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-gold flex items-center justify-center font-bold text-primary dark:text-gold text-lg">
-                    {teacher.nameEnglish.charAt(0)}
-                  </div>
+                  {teacher.photoUrl ? (
+                    <img 
+                      src={teacher.photoUrl} 
+                      alt={teacher.nameEnglish} 
+                      className="w-12 h-12 rounded-full object-cover border-2 border-gold shadow-sm"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-gold flex items-center justify-center font-bold text-primary dark:text-gold text-lg">
+                      {teacher.nameEnglish.charAt(0)}
+                    </div>
+                  )}
                   <div>
                     <h3 className="text-md font-bold text-slate-800 dark:text-white font-urdu">{teacher.nameUrdu}</h3>
                     <p className="text-xs text-slate-400 font-mono">{teacher.nameEnglish}</p>
@@ -170,7 +178,7 @@ export default function TeachersView({
 
               {/* Bio List */}
               <div className="text-xs text-slate-500 space-y-1.5 mb-4 font-urdu">
-                <p>والد کا نام: <span className="font-bold text-slate-700 dark:text-slate-300">{teacher.fatherNameUrdu || 'عبد الحی'} <span className="font-mono text-[10px] font-normal text-slate-400">({teacher.fatherNameEnglish || 'Abdul Hayee'})</span></span></p>
+                <p>والد کا نام: <span className="font-bold text-slate-700 dark:text-slate-300">{teacher.fatherNameUrdu || 'عدم دستیاب'} <span className="font-mono text-[10px] font-normal text-slate-400">({teacher.fatherNameEnglish || 'N/A'})</span></span></p>
                 <p>اسناد: <span className="font-semibold text-slate-700 dark:text-slate-300">{teacher.qualification}</span></p>
                 <p>رابطہ نمبر: <span className="font-mono text-slate-700 dark:text-slate-300">{teacher.contactNo}</span></p>
                 <div className="flex items-center gap-2 mt-1">

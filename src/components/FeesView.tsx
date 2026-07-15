@@ -571,7 +571,7 @@ Reg No: 01-04-20986`
                               {salary.teacherNameUrdu}
                             </span>
                             <span className="font-urdu text-xs text-slate-500 font-semibold">
-                              ولد: {teacher?.fatherNameUrdu || 'عبد الحی'}
+                              ولد: {teacher?.fatherNameUrdu || 'عدم دستیاب'}
                             </span>
                             <span className="font-mono text-[9px] text-slate-400">{salary.teacherId}</span>
                           </div>
@@ -961,7 +961,7 @@ Reg No: 01-04-20986`
 
                 <div className="text-center space-y-1">
                   <img
-                    src="https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H"
+                    src="https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500"
                     alt="Madrasa Logo"
                     referrerPolicy="no-referrer"
                     className="w-14 h-14 rounded-full border border-gold mx-auto bg-white p-0.5 object-contain"
@@ -983,7 +983,7 @@ Reg No: 01-04-20986`
                 {/* Visual Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
                   <img
-                    src="https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H"
+                    src="https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500"
                     alt="Watermark"
                     referrerPolicy="no-referrer"
                     className="w-72 h-72 object-contain"
@@ -1008,7 +1008,7 @@ Reg No: 01-04-20986`
                   <div className="flex justify-between border-b pb-1">
                     <span className="text-xs text-slate-400 font-urdu">{isRtl ? 'ولدیت (اردو):' : 'Father Name:'}</span>
                     <span className="font-bold text-slate-800 font-urdu">
-                      {teachers.find(t => t.id === selectedSlip.teacherId)?.fatherNameUrdu || 'عبد الحی'}
+                      {teachers.find(t => t.id === selectedSlip.teacherId)?.fatherNameUrdu || 'عدم دستیاب'}
                     </span>
                   </div>
 

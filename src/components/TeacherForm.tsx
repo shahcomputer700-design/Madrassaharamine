@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Save, UserCheck, Phone, Mail, Award, Calendar, DollarSign, Signature, Trash2, Lock, User } from 'lucide-react';
+import { X, Save, UserCheck, Phone, Mail, Award, Calendar, DollarSign, Signature, Trash2, Lock, User, Camera } from 'lucide-react';
 import { Teacher } from '../types';
 
 interface TeacherFormProps {
@@ -30,6 +30,7 @@ export default function TeacherForm({ teacher, onSave, onClose, lang }: TeacherF
     username: '',
     password: '',
     signature: '',
+    photoUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80',
   };
 
   const [formData, setFormData] = useState<Teacher>(defaultTeacher);
@@ -108,19 +109,28 @@ export default function TeacherForm({ teacher, onSave, onClose, lang }: TeacherF
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Prevent scrolling for touch actions
+    if ('touches' in e) {
+      if (e.cancelable) e.preventDefault();
+    }
+
     const rect = canvas.getBoundingClientRect();
     const x = ('touches' in e) ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
     const y = ('touches' in e) ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
 
     ctx.lineTo(x, y);
     ctx.stroke();
-
-    const signatureData = canvas.toDataURL('image/png');
-    setFormData(prev => ({ ...prev, signature: signatureData }));
   };
 
   const stopDrawing = () => {
-    setIsDrawing(false);
+    if (isDrawing) {
+      setIsDrawing(false);
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const signatureData = canvas.toDataURL('image/png');
+        setFormData(prev => ({ ...prev, signature: signatureData }));
+      }
+    }
   };
 
   const clearSignature = () => {
@@ -130,6 +140,45 @@ export default function TeacherForm({ teacher, onSave, onClose, lang }: TeacherF
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     setFormData(prev => ({ ...prev, signature: '' }));
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max_size = 150;
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > max_size) {
+              height = Math.round((height * max_size) / width);
+              width = max_size;
+            }
+          } else {
+            if (height > max_size) {
+              width = Math.round((width * max_size) / height);
+              height = max_size;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            setFormData(prev => ({ ...prev, photoUrl: dataUrl }));
+          } else {
+            setFormData(prev => ({ ...prev, photoUrl: reader.result as string }));
+          }
+        };
+        img.src = reader.result as string;
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -164,6 +213,33 @@ export default function TeacherForm({ teacher, onSave, onClose, lang }: TeacherF
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="overflow-y-auto p-6 space-y-5 flex-1">
           
+          {/* Circular Photo Upload Section */}
+          <div className="flex flex-col items-center justify-center p-5 bg-emerald-50/40 dark:bg-slate-800/40 rounded-3xl border border-primary/10 dark:border-slate-700 max-w-xs mx-auto text-center shadow-inner">
+            <label className="block text-xs font-bold text-emerald-800 dark:text-gold mb-2 font-urdu">
+              {isRtl ? 'استاد کی تصویر' : 'Teacher Photo (Circular)'}
+            </label>
+            <div className="relative group w-28 h-28">
+              <img
+                src={formData.photoUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80'}
+                alt="Teacher circular preview"
+                className="w-28 h-28 rounded-full object-cover border-4 border-gold dark:border-primary/50 shadow-md group-hover:brightness-90 transition"
+              />
+              <label className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 text-white rounded-full opacity-0 group-hover:opacity-100 transition duration-200 cursor-pointer">
+                <Camera className="w-5 h-5 mb-1 text-gold" />
+                <span className="text-[10px] font-bold">{isRtl ? 'اپلوڈ کریں' : 'Upload File'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+            <p className="text-[10px] text-slate-400 mt-2 font-urdu">
+              {isRtl ? 'گول دائرے میں تصویر اپلوڈ کرنے کے لیے اوپر کلک کریں' : 'Click circle to upload computer image'}
+            </p>
+          </div>
+
           {/* Section 1: Basic Information */}
           <div className="space-y-4">
             <h4 className={`text-sm font-bold text-gold border-b border-gold/25 pb-1 ${isRtl ? 'font-urdu text-right' : ''}`}>

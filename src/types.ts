@@ -63,6 +63,7 @@ export interface Teacher {
   username?: string;
   password?: string;
   signature?: string;
+  photoUrl?: string;
 }
 
 export interface AttendanceRecord {

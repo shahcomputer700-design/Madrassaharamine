@@ -1,4 +1,4 @@
-export const GOOGLE_APPS_SCRIPT_CODE = `/**
+/**
  * ====================================================================
  * MADRASA AL-HARAMAIN AL-ARABIA - ERP SYSTEM BACKEND
  * ====================================================================
@@ -123,8 +123,7 @@ function doPost(e) {
 
 function response(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON)
-    .setHeader("Access-Control-Allow-Origin", "*");
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
@@ -134,7 +133,7 @@ function response(obj) {
 function initializeDatabase(ss) {
   var requiredSheets = {
     "Students": ["id", "admissionNo", "rollNo", "nameEnglish", "nameUrdu", "fatherNameEnglish", "fatherNameUrdu", "dob", "class", "contactNo", "address", "guardianName", "guardianRelation", "guardianContact", "admissionDate", "status", "photoUrl", "qrCodeUrl"],
-    "Teachers": ["id", "nameEnglish", "nameUrdu", "contactNo", "email", "qualification", "designation", "classTeacherOf", "joiningDate", "salary", "status"],
+    "Teachers": ["id", "nameEnglish", "nameUrdu", "contactNo", "email", "qualification", "designation", "classTeacherOf", "joiningDate", "salary", "status", "username", "password", "signature", "photoUrl"],
     "StudentAttendance": ["id", "date", "referenceId", "type", "session", "status", "remarks"],
     "Fees": ["id", "studentId", "date", "month", "admissionFee", "monthlyFee", "examFee", "otherCharges", "totalAmount", "receivedBy", "paymentMethod", "remarks"],
     "Results": ["id", "studentId", "examType", "examDate", "class", "marks", "totalObtained", "totalMarks", "percentage", "grade", "rank", "meritPosition", "status"],
@@ -147,6 +146,21 @@ function initializeDatabase(ss) {
     if (!sheet) {
       sheet = ss.insertSheet(sheetName);
       sheet.appendRow(requiredSheets[sheetName]);
+    } else {
+      var lastCol = sheet.getLastColumn();
+      var existingHeaders = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
+      var headersToAdd = [];
+      for (var k = 0; k < requiredSheets[sheetName].length; k++) {
+        var reqHeader = requiredSheets[sheetName][k];
+        if (existingHeaders.indexOf(reqHeader) === -1) {
+          headersToAdd.push(reqHeader);
+        }
+      }
+      if (headersToAdd.length > 0) {
+        var startCol = lastCol + 1;
+        var range = sheet.getRange(1, startCol, 1, headersToAdd.length);
+        range.setValues([headersToAdd]);
+      }
     }
   }
 }
@@ -295,4 +309,3 @@ function createDriveBackup(spreadsheetId, backupName, content) {
   var file = folder.createFile(backupName, content, "application/json");
   return { driveFileId: file.getId() };
 }
-`;

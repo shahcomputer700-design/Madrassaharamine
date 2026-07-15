@@ -31,7 +31,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
       </div>
       <div className="flex flex-col md:flex-row items-center space-y-3 md:space-y-0 md:space-x-4 rtl:space-x-reverse">
         <img 
-          src="https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H" 
+          src="https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500" 
           alt="Madrasa Logo" 
           referrerPolicy="no-referrer"
           className="w-20 h-20 bg-white p-1 rounded-full border border-gold shadow"
@@ -140,7 +140,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                 {/* Profile Details Grid */}
                 <div className="col-span-3 space-y-6">
                   {/* Student Credentials */}
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border text-left" dir="ltr">
                     <div>
                       <p className="text-[10px] text-slate-400 font-bold uppercase">{isRtl ? 'رجسٹریشن نمبر' : 'Admission ID'}</p>
                       <p className="text-sm font-bold text-primary font-mono">{data.student.id}</p>
@@ -159,7 +159,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                   <div className="space-y-3">
                     <h4 className="text-sm font-bold text-gold border-b pb-1 font-urdu">ذاتی و تعلیمی کوائف (Personal & Academic Bio)</h4>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                      <div>
+                      <div className="text-left" dir="ltr">
                         <p className="text-xs text-slate-400">{isRtl ? 'طالبِ علم کا نام (انگلش)' : 'Name (English)'}</p>
                         <p className="font-semibold text-slate-700">{data.student.nameEnglish}</p>
                       </div>
@@ -171,7 +171,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                         <p className="text-xs text-slate-400">{isRtl ? 'دینی تعلیم کا درجہ' : 'Religious Edu Class'}</p>
                         <p className="font-bold text-emerald-800 font-urdu">{data.student.class}</p>
                       </div>
-                      <div>
+                      <div className="text-left" dir="ltr">
                         <p className="text-xs text-slate-400">{isRtl ? 'ولدیت کا نام (انگلش)' : 'Father Name (English)'}</p>
                         <p className="font-semibold text-slate-700">{data.student.fatherNameEnglish}</p>
                       </div>
@@ -183,7 +183,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                         <p className="text-xs text-slate-400">{isRtl ? 'عصری تعلیم کا درجہ' : 'Academic Class'}</p>
                         <p className="font-bold text-slate-800 font-urdu">{data.student.academicLevel || 'عربی زبان'}</p>
                       </div>
-                      <div>
+                      <div className="text-left" dir="ltr">
                         <p className="text-xs text-slate-400">{isRtl ? 'تاریخِ پیدائش' : 'Date of Birth'}</p>
                         <p className="font-semibold text-slate-700 font-mono">{data.student.dob}</p>
                       </div>
@@ -203,7 +203,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                         <p className="text-xs text-slate-400">{isRtl ? 'مرض (اگر کوئی ہو)' : 'Medical Condition'}</p>
                         <p className="font-bold text-slate-800 font-urdu">{data.student.medicalCondition || 'کوئی نہیں'}</p>
                       </div>
-                      <div>
+                      <div className="text-left" dir="ltr">
                         <p className="text-xs text-slate-400">{isRtl ? 'ماہانہ فیس' : 'Monthly Fee'}</p>
                         <p className="font-bold text-slate-800 font-mono">Rs. {data.student.fee || 0}</p>
                       </div>
@@ -236,7 +236,7 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
                         <p className="text-xs text-slate-400">{isRtl ? 'سرپرست کا پیشہ' : 'Profession'}</p>
                         <p className="font-semibold text-slate-800 font-urdu">{data.student.guardianProfession || 'مزدوری'}</p>
                       </div>
-                      <div>
+                      <div className="text-left" dir="ltr">
                         <p className="text-xs text-slate-400">{isRtl ? 'رابطہ نمبر / واٹس ایپ' : 'WhatsApp Contact'}</p>
                         <p className="font-semibold text-slate-800 font-mono">{data.student.guardianContact}</p>
                       </div>
@@ -589,67 +589,129 @@ export default function PDFModals({ type, data, settings, onClose, lang }: PDFMo
 
           {/* 4. Teacher Profile PDF Layout */}
           {type === 'TeacherProfile' && data.teacher && (
-            <div>
+            <div className="relative">
               <Letterhead />
               <div className="text-center mb-6">
                 <h3 className="text-xl font-bold border-b-2 border-gold/40 pb-1 inline-block font-urdu px-6">
-                  سرکاری کوائفِ استاد (Official Teacher Record Sheet)
+                  مدرسہ ہذا کے اساتذہ کے سرکاری کوائف و ریکارڈ
                 </h3>
               </div>
 
-              <div className="grid grid-cols-3 gap-6 text-sm">
-                <div className="col-span-1 border-r pr-4 flex flex-col items-center justify-center space-y-4">
-                  <div className="w-32 h-32 rounded-full border-4 border-gold bg-primary/10 flex items-center justify-center font-bold text-primary text-4xl">
-                    {data.teacher.nameEnglish.charAt(0)}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Photo Section */}
+                <div className="flex flex-col items-center space-y-4 col-span-1 border-r border-slate-100 pr-4">
+                  <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-gold shadow-md bg-slate-50 flex items-center justify-center">
+                    {data.teacher.photoUrl ? (
+                      <img 
+                        src={data.teacher.photoUrl} 
+                        alt={data.teacher.nameEnglish} 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-primary/10 flex items-center justify-center font-bold text-primary text-4xl">
+                        {data.teacher.nameEnglish.charAt(0)}
+                      </div>
+                    )}
                   </div>
                   <div className="text-center">
                     <p className="font-bold text-slate-800 font-urdu text-lg">{data.teacher.nameUrdu}</p>
-                    <p className="text-xs text-slate-500 font-mono">{data.teacher.id}</p>
+                    <p className="text-xs text-slate-500 font-mono text-center" dir="ltr">{data.teacher.id}</p>
                   </div>
                 </div>
 
-                <div className="col-span-2 space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                {/* Profile Details Grid */}
+                <div className="col-span-3 space-y-6">
+                  {/* Teacher Credentials */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border text-left" dir="ltr">
                     <div>
-                      <p className="text-xs text-slate-400">Name (English)</p>
-                      <p className="font-semibold text-slate-700">{data.teacher.nameEnglish}</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase">ID / شناخت نمبر</p>
+                      <p className="text-sm font-bold text-primary font-mono">{data.teacher.id}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-400">Designation / عہدہ</p>
-                      <p className="font-bold text-primary font-urdu">{data.teacher.designation}</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase">Username / صارف نام</p>
+                      <p className="text-sm font-bold text-slate-700 font-mono">{data.teacher.username || 'N/A'}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-400">Contact / واٹس ایپ</p>
-                      <p className="font-semibold text-slate-700 font-mono">{data.teacher.contactNo}</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase">Password / پاس ورڈ</p>
+                      <p className="text-sm font-bold text-slate-700 font-mono">{data.teacher.password || 'N/A'}</p>
                     </div>
-                    <div>
-                      <p className="text-xs text-slate-400">Email Address</p>
-                      <p className="font-semibold text-slate-700 font-mono">{data.teacher.email || 'N/A'}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-400">Academic Qualifications / تعلیمی اسناد</p>
-                      <p className="font-bold text-slate-800 font-urdu">{data.teacher.qualification}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-400">Class Incharge of / درجہ انچارج</p>
-                      <p className="font-bold text-slate-800 font-urdu">{data.teacher.classTeacherOf || 'None'}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-400">Salary Package / تنخواہ پیکج</p>
-                      <p className="font-bold text-primary font-mono">Rs. {data.teacher.salary} / Month</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-400">Joining Date / تاریخِ شمولیت</p>
-                      <p className="font-semibold text-slate-700 font-mono">{data.teacher.joiningDate}</p>
+                  </div>
+
+                  {/* Personal & Professional Bio */}
+                  <div className="space-y-3">
+                    <h4 className="text-sm font-bold text-gold border-b pb-1 font-urdu">ذاتی و پیشہ ورانہ کوائف (Teacher Bio & Professional Info)</h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Name (English)</p>
+                        <p className="font-semibold text-slate-700">{data.teacher.nameEnglish}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">نام (اردو)</p>
+                        <p className="font-bold text-slate-800 font-urdu">{data.teacher.nameUrdu}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">عہدہ / Designation</p>
+                        <p className="font-bold text-emerald-800 font-urdu">{data.teacher.designation}</p>
+                      </div>
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Father's Name (English)</p>
+                        <p className="font-semibold text-slate-700">{data.teacher.fatherNameEnglish || 'N/A'}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">والد کا نام (اردو)</p>
+                        <p className="font-bold text-slate-800 font-urdu">{data.teacher.fatherNameUrdu || 'عدم دستیاب'}</p>
+                      </div>
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Contact / رابطہ نمبر</p>
+                        <p className="font-semibold text-slate-700 font-mono">{data.teacher.contactNo}</p>
+                      </div>
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Email Address</p>
+                        <p className="font-semibold text-slate-700 font-mono">{data.teacher.email || 'N/A'}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">تعلیمی اسناد / Qualifications</p>
+                        <p className="font-bold text-slate-800 font-urdu">{data.teacher.qualification}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">درجہ انچارج / Class Incharge</p>
+                        <p className="font-bold text-slate-800 font-urdu">{data.teacher.classTeacherOf || 'None'}</p>
+                      </div>
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Salary Package / تنخواہ پیکج</p>
+                        <p className="font-bold text-primary font-mono">Rs. {data.teacher.salary} / Month</p>
+                      </div>
+                      <div className="text-left" dir="ltr">
+                        <p className="text-xs text-slate-400">Joining Date / تاریخِ شمولیت</p>
+                        <p className="font-semibold text-slate-700 font-mono">{data.teacher.joiningDate}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
+              {/* Signatures Row */}
               <div className="mt-12 text-center text-xs text-slate-400 font-urdu border-t pt-6">
-                <p>یہ ریکارڈ دفتری کارروائی کے لیے محفوظ کر لیا گیا ہے۔</p>
-                <div className="h-10 w-32 border-b mx-auto border-slate-300 mt-6"></div>
-                <p className="mt-1">دستخط ناظمِ دفتر اہتمام</p>
+                <p className="mb-4 text-slate-500">یہ ریکارڈ دفتری کارروائی کے لیے محفوظ کر لیا گیا ہے۔</p>
+                <div className="grid grid-cols-2 gap-8 mt-6">
+                  <div>
+                    <p className="font-bold text-slate-700">دستخط استاد (Teacher Signature)</p>
+                    <div className="h-20 w-44 border-b mx-auto border-slate-300 mt-2 flex items-center justify-center bg-slate-50/50 rounded-xl border border-dashed">
+                      {data.teacher.signature ? (
+                        <img src={data.teacher.signature} alt="Teacher Signature" referrerPolicy="no-referrer" className="max-h-16 object-contain" />
+                      ) : (
+                        <span className="text-[10px] text-slate-300">دستخط دستیاب نہیں</span>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-700">دستخط ناظمِ دفتر اہتمام (Office Superintendent)</p>
+                    <div className="h-20 w-44 border-b mx-auto border-slate-300 mt-2 flex items-center justify-center bg-slate-50/50 rounded-xl border border-dashed">
+                      <span className="text-[10px] text-slate-300">تصدیقِ دفتر</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <FooterBranding />

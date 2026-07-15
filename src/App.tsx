@@ -50,8 +50,8 @@ export default function App() {
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [showWelcomeScreen, setShowWelcomeScreen] = useState(true);
-  const [usernameInput, setUsernameInput] = useState('admin');
-  const [passwordInput, setPasswordInput] = useState('admin123');
+  const [usernameInput, setUsernameInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<{ id: string; fullName: string; role: UserRole } | null>(null);
 
@@ -458,7 +458,7 @@ export default function App() {
 
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-4">
           <img
-            src="https://drive.google.com/uc?export=view&id=15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H"
+            src="https://lh3.googleusercontent.com/d/15vMAr0d5r0XYW9ph-J3QMVFa3m1wdY_H=s500"
             alt="Madrasa Logo"
             referrerPolicy="no-referrer"
             className="w-24 h-24 rounded-full border-4 border-gold shadow-xl bg-white object-contain p-1.5 mx-auto cursor-pointer"
@@ -529,8 +529,7 @@ export default function App() {
               </button>
             </form>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 text-center text-[10px] text-slate-400">
-              <p>Demo Login: <strong className="font-mono">admin / admin123</strong></p>
+            <div className="mt-6 pt-4 border-t border-slate-100/50 text-center text-[10px] text-slate-400">
               <p className="mt-1">تیارکردہ شاہ کمپیوٹرز نورنگ</p>
             </div>
           </div>
